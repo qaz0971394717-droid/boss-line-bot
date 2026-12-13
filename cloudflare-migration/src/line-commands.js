@@ -146,7 +146,7 @@ async function runLineCommand(command, chatId, env, now=new Date(), context={}) 
     if(ordered){const changed=await sql`UPDATE boss_kills SET kill_time=${now.toISOString()},respawn_time=${respawn.toISOString()},last_event_ms=${eventMs} WHERE chat_id=${chatId} AND boss_key=${bossKey} AND last_event_ms<=${eventMs} RETURNING boss_name`;if(!changed.length)return textMessage('ℹ️ 已有較新的紀錄，未覆蓋。');}
     else await sql`UPDATE boss_kills SET kill_time=${now.toISOString()},respawn_time=${respawn.toISOString()} WHERE chat_id=${chatId} AND boss_key=${bossKey}`;
     const reminder=await stagingReminderRequest(env, "/schedule", reminderPayload(chatId, boss.boss_name, respawn));
-    return textMessage(`✅ ${boss.boss_name} 擊殺已記錄｜下次出生 ${taipeiTime(respawn)}${reminderWarning(env,reminder,"排程")}`);
+    return textMessage(`✅ ${boss.boss_name} 擊殺已記錄\n下次出生 ${taipeiTime(respawn)}${reminderWarning(env,reminder,"排程")}`);
   }
   if(upper.startsWith("K ")){
     const parts=input.split(/\s+/);
@@ -166,8 +166,8 @@ async function runLineCommand(command, chatId, env, now=new Date(), context={}) 
       VALUES(${chatId},${boss.boss_name.toLowerCase()},${boss.boss_name},${kill.toISOString()},${respawn.toISOString()})
       ON CONFLICT(chat_id,boss_key) DO UPDATE SET boss_name=EXCLUDED.boss_name,kill_time=EXCLUDED.kill_time,respawn_time=EXCLUDED.respawn_time`;
     const reminder=await stagingReminderRequest(env, "/schedule", reminderPayload(chatId, boss.boss_name, respawn));
-    if(parts.length===4)return textMessage(`✅ ${boss.boss_name}｜擊殺 ${taipeiTime(kill)}｜出生 ${taipeiTime(respawn)}${reminderWarning(env,reminder,"排程")}`);
-    return textMessage(`✅ ${boss.boss_name} 擊殺已記錄｜下次出生 ${taipeiTime(respawn)}${reminderWarning(env,reminder,"排程")}`);
+    if(parts.length===4)return textMessage(`✅ ${boss.boss_name}\n擊殺 ${taipeiTime(kill)}\n出生 ${taipeiTime(respawn)}${reminderWarning(env,reminder,"排程")}`);
+    return textMessage(`✅ ${boss.boss_name} 擊殺已記錄\n下次出生 ${taipeiTime(respawn)}${reminderWarning(env,reminder,"排程")}`);
   }
   if(input.startsWith("取消 ")){
     const names=[...new Set(input.slice(3).trim().split(/\s+/).filter(Boolean))];
