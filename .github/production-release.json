@@ -1,5 +1,5 @@
 {
-  "sha": "59db483a74ba883efdf8e7fd568fd5d7e774ac2c",
-  "acceptance": "User approved on 2026-12-13 Asia/Taipei: K confirmation replies use one line per item with a K單人員 line and cleaned display names. Preserve existing Discord reminders and disabled LINE respawn pushes.",
+  "sha": "2164b1c51cf1cffdd7f81f407ef0bb6256865272",
+  "acceptance": "User approved on 2026-12-13 Asia/Taipei: K confirmation replies label the respawn line 下次重生時間. Preserve existing Discord reminders and disabled LINE respawn pushes.",
   "tests": 124
 }
