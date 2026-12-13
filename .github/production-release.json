@@ -1,5 +1,5 @@
 {
-  "sha": "69bc7faefe53d10f64da4dea99b4bdd1c453b840",
-  "acceptance": "User approved on 2026-11-24 Asia/Taipei: daily KB table push to approved groups (cron every 30 min, configurable time and on/off switch from the staging admin card). Preserve existing Discord reminders and disabled LINE respawn pushes.",
-  "tests": 123
+  "sha": "59db483a74ba883efdf8e7fd568fd5d7e774ac2c",
+  "acceptance": "User approved on 2026-12-13 Asia/Taipei: K confirmation replies use one line per item with a K單人員 line and cleaned display names. Preserve existing Discord reminders and disabled LINE respawn pushes.",
+  "tests": 124
 }
