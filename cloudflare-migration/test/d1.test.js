@@ -116,7 +116,7 @@ test('late older K and card action cannot overwrite newer report; dated entry st
  assert.match((await handleLineCommand('KBKILL 王H','a',env,older,{eventTimestamp:+older})).text,/未覆蓋/);
  assert.equal(db.prepare('SELECT kill_time FROM boss_kills').get().kill_time,before);
  const reply=await handleLineCommand('K 王H 2026-10-16 2310','a',env,newer,{eventTimestamp:+newer+1});
- assert.equal(reply.type,'text');assert.ok(reply.text.length<100);assert.match(reply.text,/擊殺 10\/16 23:10:00/);assert.match(reply.text,/出生 10\/17 00:10:00/);
+ assert.equal(reply.type,'text');assert.ok(reply.text.length<100);assert.match(reply.text,/擊殺時間：10\/16 23:10:00/);assert.match(reply.text,/下次重生時間：10\/17 00:10:00/);
  assert.match((await handleLineCommand('K 王H 2026-02-30 2310','a',env,newer,{eventTimestamp:+newer+2})).text,/時間格式錯誤/);
  }finally{db.close();}
 });
